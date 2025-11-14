@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito</title>
+  <link rel="stylesheet" href="static/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a href="index.html">⬅ Volver</a>
+  <h1>Tu Carrito</h1>
+</header>
+
+<section id="cartItems"></section>
+<div id="totalSummary" class="total-summary"></div>
+
+<button id="whatsappBtn" class="whatsapp">Finalizar pedido por WhatsApp 📲</button>
+
+<script>
+  fetch("product.json")
+    .then(res => res.json())
+    .then(products => {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const container = document.getElementById("cartItems");
+      let total = 0;
+      let whatsappText = "Hola! Quiero encargar estos productos:%0A";
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding: 50px;">El carrito está vacío 😔</div>';
+        document.getElementById("whatsappBtn").style.display = 'none';
+        return;
+      }
+
+      cart.forEach(cartItem => {
+        const product = products.find(p => p.id === cartItem.id);
+
+        if (product) {
+          const itemTotal = product.price * cartItem.qty;
+          total += itemTotal;
+          
+          whatsappText += `- ${product.name} x${cartItem.qty} ($${itemTotal.toLocaleString('es-AR')})%0A`;
+
+          container.innerHTML += `
+            <div class="cart-card">
+              <h3>${product.name} (x${cartItem.qty})</h3>
+              <p>$${itemTotal.toLocaleString('es-AR')}</p>
+            </div>
+          `;
+        }
+      });
+      
+      whatsappText += `%0A*Total: $${total.toLocaleString('es-AR')}*`;
+      whatsappText += `%0A%0AMi nombre es: ______%0AMétodo de pago/entrega preferido: ______`;
+
+      document.getElementById("totalSummary").innerText = `Total: $${total.toLocaleString('es-AR')}`;
+
+      document.getElementById("whatsappBtn")
+        .addEventListener("click", () => {
+          // 🚨 ¡IMPORTANTE! Reemplaza TU_NUMERO
+          window.location.href = `https://wa.me/5491134364468text=${whatsappText}`;
+        });
+    });
+</script>
+</body>
+</html>

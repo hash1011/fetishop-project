@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Body Lazo Mosquetón",
+    "price": 10500,
+    "category": "inmediata",
+    "description": "Body de encaje delicado con lazo decorativo. Color Negro. Talle S/M.",
+    "image": "body-bow-mosqueton.jpg" 
+  },
+  {
+    "id": 2,
+    "name": "Lencería Comestible Cereza",
+    "price": 9900,
+    "category": "inmediata",
+    "description": "Aceite corporal sabor cereza. Ideal para juegos sensuales. Talle M.",
+    "image": "cereza.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Aceite para Masajes Champagne y Frambuesa",
+    "price": 12800,
+    "category": "para-encargar",
+    "description": "Set de lujo en tonos champagne y frambuesa. Encargo en 7 días.",
+    "image": "champagne-y-frambuesa.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Collar y Esposas Peluche Negro",
+    "price": 7500,
+    "category": "inmediata",
+    "description": "Set de collar y esposas de peluche suaves en color negro.",
+    "image": "collar-esposas.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Esposas de Peluche color Negro",
+    "price": 5200,
+    "category": "inmediata",
+    "description": "Esposas suaves y seguras con detalles de peluche negro.",
+    "image": "esposas-peluche-negro.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Aceite para Masajes Frutilla",
+    "price": 11000,
+    "category": "para-encargar",
+    "description": "Aceite corporal comestible con sabor frutilla. Encargo en 10 días.",
+    "image": "frutilla.jpg"
+  }
+]
